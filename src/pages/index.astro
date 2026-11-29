@@ -1,208 +1,111 @@
 ---
-import { Picture } from 'astro:assets';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/sections/Hero.astro';
-import Experience from '../components/sections/Experience.astro';
-import DevProjects from '../components/sections/DevProjects.astro';
-import FeaturedProject from '../components/sections/FeaturedProject.astro';
-import FormattedDate from '../components/FormattedDate.astro';
-import junoImg from '../assets/juno.avif';
-import { getEntry } from 'astro:content';
+import '@fontsource-variable/schibsted-grotesk/wght.css';
 
-// Fetch section content
-const heroEntry = await getEntry('sections', 'hero');
-const experienceEntry = await getEntry('sections', 'experience');
-const featuredProjectEntry = await getEntry('sections', 'featured-project');
+const title = 'Nicholai Vogel';
+const description =
+	'Director, visual effects supervisor, TD, developer. Creating for clients like Stinkfilms, Post Malone, and Ralph Lauren.';
 
-const BLOG_URL = 'https://blog.nicholai.work';
-
-// Latest writing from the blog site (fetched at build time)
-interface BlogItem {
-	title: string;
-	link: string;
-	pubDate: Date | null;
-	description: string | null;
-}
-
-async function fetchLatestWriting(): Promise<{ items: BlogItem[]; total: number | null }> {
-	try {
-		const res = await fetch(`${BLOG_URL}/rss.xml`);
-		if (!res.ok) return { items: [], total: null };
-		const xml = await res.text();
-		const items: BlogItem[] = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => {
-			const pick = (tag: string) => m[1].match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`))?.[1]?.trim() ?? null;
-			const decode = (s: string | null) =>
-				s ? s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&') : null;
-			return {
-				title: decode(pick('title')) ?? 'Untitled',
-				link: decode(pick('link')),
-				pubDate: pick('pubDate') ? new Date(pick('pubDate')!) : null,
-				description: decode(pick('description')),
-			};
-		}).filter((item) => item.link);
-		return { items, total: items.length };
-	} catch {
-		return { items: [], total: null };
-	}
-}
-
-const { items: writingItems, total: writingTotal } = await fetchLatestWriting();
-
-// Extract content from entries
-const heroContent = {
-	headlineLine1: heroEntry.data.headlineLine1 || '',
-	headlineLine2: heroEntry.data.headlineLine2 || '',
-	portfolioYear: heroEntry.data.portfolioYear || '',
-	location: heroEntry.data.location || '',
-	locationLabel: heroEntry.data.locationLabel || '',
-	bio: heroEntry.data.bio || '',
-};
-
-const experienceContent = {
-	sectionTitle: experienceEntry.data.sectionTitle || '',
-	sectionSubtitle: experienceEntry.data.sectionSubtitle || '',
-	sectionLabel: experienceEntry.data.sectionLabel || '',
-	description: experienceEntry.data.description || '',
-	entries: experienceEntry.data.entries || [],
-};
-
-const featuredProjectContent = {
-	role: featuredProjectEntry.data.role || '',
-	client: featuredProjectEntry.data.client || '',
-	year: featuredProjectEntry.data.year || '',
-	region: featuredProjectEntry.data.region || '',
-	projectTitle: featuredProjectEntry.data.projectTitle || '',
-	projectSubtitle: featuredProjectEntry.data.projectSubtitle || '',
-	projectDescription: featuredProjectEntry.data.projectDescription || '',
-	stats: featuredProjectEntry.data.stats || [],
-	videoUrl: featuredProjectEntry.data.videoUrl || '',
-	linkUrl: featuredProjectEntry.data.linkUrl || '',
-};
+const links = [
+	{ label: 'Writing', href: 'https://blog.nicholai.work' },
+	{ label: 'Biohazard VFX', href: 'https://biohazardvfx.com' },
+	{ label: 'Signet', href: 'https://signetai.sh' },
+	{ label: 'GitHub', href: 'https://github.com/NicholaiVogel' },
+	{ label: 'Instagram', href: 'https://instagram.com/nicholai.exe' },
+	{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/nicholai-vogel-7a6b85112/' },
+	{ label: 'Email', href: 'mailto:nicholai@nicholai.work' },
+];
 ---
 
-<BaseLayout usePadding={false}>
-	<Hero {...heroContent} />
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta name="theme-color" content="#0B0D11" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<link rel="canonical" href="https://nicholai.work/" />
+		<link rel="icon" href="/favicon.ico" />
+		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+	</head>
+	<body>
+		<main>
+			<h1>Nicholai Vogel</h1>
+			<p>{description}</p>
+			<ul>
+				{links.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
+			</ul>
+		</main>
+	</body>
+</html>
 
-	<Experience {...experienceContent} />
+<style is:global>
+	:root {
+		color-scheme: dark;
+		--bg: #0b0d11;
+		--ink: #ffffff;
+		--muted: #94a3b8;
+		--accent: #dd4132;
+	}
 
-	<DevProjects />
+	html,
+	body {
+		margin: 0;
+		background: var(--bg);
+		color: var(--ink);
+		font-family: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+	}
 
-    <!--	<FeaturedProject {...featuredProjectContent} /> -->
+	main {
+		box-sizing: border-box;
+		min-height: 100vh;
+		min-height: 100dvh;
+		max-width: 34rem;
+		padding: 1.5rem;
+		margin: 0 auto;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+	}
 
-	<!-- Blog Section: compact file cards over a full-bleed backdrop image -->
-	<section id="blog" class="relative w-full overflow-hidden scroll-mt-24">
-		<!-- Full-bleed backdrop image -->
-		<div class="absolute inset-0 z-0">
-			<div class="absolute left-0 w-full h-[130%] -top-[15%]" data-parallax-media>
-				<Picture
-					src={junoImg}
-					formats={['avif', 'webp']}
-					widths={[1024, 1600, 2400]}
-					sizes="100vw"
-					alt=""
-					class="w-full h-full object-cover grayscale-[0.4] opacity-40 will-change-transform"
-					loading="lazy"
-				/>
-			</div>
-			<!-- Soft vignette so the text stays readable -->
-			<div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(to bottom, var(--theme-bg-primary) 0%, rgba(0,0,0,0) 18%, rgba(0,0,0,0) 82%, var(--theme-bg-primary) 100%);"></div>
-			<div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(to right, var(--theme-bg-primary), rgba(0,0,0,0) 35%, rgba(0,0,0,0) 65%, var(--theme-bg-primary));"></div>
-		</div>
+	h1 {
+		margin: 0;
+		font-size: 1.5rem;
+		font-weight: 600;
+		letter-spacing: -0.01em;
+	}
 
-		<!-- Blog overlay -->
-		<div class="relative z-10 container mx-auto px-6 lg:px-8 py-24 lg:py-32">
-			<!-- Header -->
-			<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 mb-12 lg:mb-16">
-				<div class="lg:col-span-7">
-					<div class="flex items-center gap-3 mb-4">
-						<div class="w-1.5 h-1.5 bg-brand-accent animate-pulse"></div>
-						<span class="font-mono text-[10px] uppercase tracking-[0.25em] text-brand-accent">SYS.WRITINGS · FIELD_NOTES</span>
-					</div>
-					<h2 class="text-3xl md:text-4xl lg:text-5xl font-bold uppercase tracking-tighter leading-[0.9] text-[var(--theme-text-primary)]">
-						Writing
-					</h2>
-				</div>
+	p {
+		margin: 0.75rem 0 2rem;
+		color: var(--muted);
+		line-height: 1.6;
+	}
 
-				<div class="lg:col-span-5 flex flex-col justify-end">
-					<p class="text-[var(--theme-text-secondary)] text-base lg:text-lg leading-relaxed border-l border-brand-accent/30 pl-6 max-w-md lg:ml-auto">
-						Essays and field notes on VFX pipelines, technical art, and experiments in autonomous systems.
-					</p>
-				</div>
-			</div>
+	ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		display: grid;
+		gap: 0.5rem;
+	}
 
-			{writingItems.length > 0 ? (
-				<!-- Minimal file list (latest 5 from blog.nicholai.work) -->
-				<div class="w-full border-t border-[var(--theme-border-primary)]">
-					{writingItems.slice(0, 5).map((item, index) => (
-						<article
-							class:list={[
-								'group relative border-b border-[var(--theme-border-primary)] transition-all duration-300 overflow-hidden',
-								`animate-on-scroll slide-up stagger-${Math.min((index % 6) + 1, 6)}`
-							]}
-						>
-							<!-- Accent strip on hover -->
-							<div class="absolute left-0 top-0 bottom-0 w-1 bg-brand-accent -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-out"></div>
+	a {
+		color: var(--ink);
+		text-decoration: underline;
+		text-decoration-color: color-mix(in srgb, var(--ink) 25%, transparent);
+		text-underline-offset: 0.25em;
+	}
 
-							<a href={item.link} target="_blank" rel="noopener noreferrer" class="block py-5 px-4 lg:px-8 relative z-10">
-								<div class="flex items-baseline justify-between gap-6">
-									<div class="flex items-baseline gap-4 lg:gap-8 min-w-0">
-										<span class="font-mono text-[10px] uppercase tracking-[0.2em] text-brand-accent shrink-0 w-12">
-											LOG.{String(index + 1).padStart(2, '0')}
-										</span>
-										<h3 class="text-base lg:text-lg font-normal text-[var(--theme-text-secondary)] group-hover:text-brand-accent transition-colors duration-300 truncate">
-											{item.title}
-										</h3>
-									</div>
-									<div class="flex items-center gap-4 lg:gap-8 shrink-0">
-										<span class="font-mono text-[10px] uppercase tracking-widest text-[var(--theme-text-subtle)] hidden sm:block">
-											{item.pubDate && <FormattedDate date={item.pubDate} />}
-										</span>
-										<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter" class="text-[var(--theme-text-muted)] group-hover:text-brand-accent group-hover:translate-x-1 transition-all duration-300">
-											<path d="M5 12h14M12 5l7 7-7 7" />
-										</svg>
-									</div>
-								</div>
-							</a>
-						</article>
-					))}
-				</div>
-			) : (
-				<!-- Fallback when the blog feed is unreachable -->
-				<div class="w-full border-t border-[var(--theme-border-primary)]">
-					<a
-						href={BLOG_URL}
-						target="_blank"
-						rel="noopener noreferrer"
-						class="group flex items-center justify-between border-b border-[var(--theme-border-primary)] py-5 px-4 lg:px-8"
-					>
-						<span class="text-base lg:text-lg font-normal text-[var(--theme-text-secondary)] group-hover:text-brand-accent transition-colors duration-300">
-							Read the latest writing at blog.nicholai.work
-						</span>
-						<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter" class="text-[var(--theme-text-muted)] group-hover:text-brand-accent group-hover:translate-x-1 transition-all duration-300">
-							<path d="M5 12h14M12 5l7 7-7 7" />
-						</svg>
-					</a>
-				</div>
-			)}
+	a:hover,
+	a:focus-visible {
+		color: var(--accent);
+		text-decoration-color: var(--accent);
+	}
 
-			<!-- Link to the blog site -->
-			<div class="flex items-center justify-between border-t border-[var(--theme-border-primary)] pt-8">
-				<div class="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--theme-text-muted)]">
-					<span>Records:</span>
-					<span class="text-brand-accent">{writingTotal !== null ? writingTotal.toString().padStart(2, '0') : '--'}</span>
-				</div>
-				<a
-					href={BLOG_URL}
-					target="_blank"
-					rel="noopener noreferrer"
-					class="group inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-widest text-brand-accent hover:gap-4 transition-all duration-300"
-				>
-					<span>Visit blog.nicholai.work</span>
-					<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter" class="group-hover:translate-x-1 transition-transform duration-300">
-						<path d="M5 12h14M12 5l7 7-7 7" />
-					</svg>
-				</a>
-			</div>
-		</div>
-	</section>
-</BaseLayout>
+	::selection {
+		background: color-mix(in srgb, var(--accent) 35%, transparent);
+	}
+</style>

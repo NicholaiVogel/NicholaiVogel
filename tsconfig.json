@@ -8,12 +8,6 @@
     "dist"
   ],
   "compilerOptions": {
-    "strictNullChecks": true,
-    "types": [
-      "./worker-configuration.d.ts",
-      "node"
-    ],
-    "jsx": "react-jsx",
-    "jsxImportSource": "react"
+    "strictNullChecks": true
   }
 }

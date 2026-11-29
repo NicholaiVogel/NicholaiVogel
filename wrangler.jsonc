@@ -1,55 +1,6 @@
-/**
- * For more details on how to configure Wrangler, refer to:
- * https://developers.cloudflare.com/workers/wrangler/configuration/
- */
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "nicholai-work-2026",
 	"compatibility_date": "2025-12-05",
-	"compatibility_flags": [
-		"nodejs_compat"
-	],
-	"pages_build_output_dir": "./dist",
-	"observability": {
-		"enabled": true
-	},
-	/**
-	 * Smart Placement
-	 * Docs: https://developers.cloudflare.com/workers/wrangler/configuration/smart-placement/#smart-placement
-	 */
-	// "placement": { "mode": "smart" }
-	/**
-	 * Bindings
-	 * Bindings allow your Worker to interact with resources on the Cloudflare Developer Platform, including
-	 * databases, object storage, AI inference, real-time communication and more.
-	 * https:// developers.cloudflare.com/workers/runtime-apis/bindings/
-	 */
-	/**
-	 * Secrets (sensitive data)
-	 * https://developers.cloudflare.com/workers/configuration/secrets/
-	 * OPENROUTER_API_KEY is configured as a secret via:
-	 *   wrangler pages secret put OPENROUTER_API_KEY
-	 * For local dev: Add to .dev.vars file
-	 */
-	/**
-	 * Static Assets
-	 * https:// developers.cloudflare.com/static-assets/binding/
-	 */
-	// "assets": { "directory": "./public/", "binding": "ASSETS" }
-	/**
-	 * Service Bindings (communicate between multiple Workers)
-	 * https:// developers.cloudflare.com/workers/wrangler/configuration/#service-bindings
-	 */
-	// "services": [{ "binding": "MY_SERVICE", "service": "my-service" }]
-	/**
-	 * D1 Database for Hubert Chatbot
-	 * Stores visitors, conversations, and messages
-	 */
-	"d1_databases": [
-		{
-			"binding": "HUBERT_DB",
-			"database_name": "hubert-conversations",
-			"database_id": "7af8ab75-8ff0-4367-b6a6-d518c94e12e7"
-		}
-	]
+	"pages_build_output_dir": "./dist"
 }
