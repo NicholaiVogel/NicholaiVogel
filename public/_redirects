@@ -1,2 +1,2 @@
-/blog/* https://blog.nicholai.work/:splat 301!
-/rss.xml https://blog.nicholai.work/rss.xml 301!
+/blog/* https://blog.nicholai.work/:splat 301
+/rss.xml https://blog.nicholai.work/rss.xml 301
